@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="description" content="老巷弹珠 - 致敬七十年代童年回忆的怀旧弹珠物理游戏。适合50岁以上中老年人休闲娱乐。">
+  <title>老巷弹珠 — 弹指间，回到童年</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container">
+    <!-- 游戏画布 -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- 顶部 HUD -->
+    <div id="hud" style="display: none;">
+      <div class="hud-left">
+        <div class="hud-shots" id="hud-shots"></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-level-label" id="hud-level-label">第 1 关</div>
+        <div class="hud-level-name" id="hud-level-name">胡同口初试</div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-stars" id="hud-stars"></div>
+        <button class="btn-icon" id="btn-sfx" title="音效开关">🔊</button>
+        <button class="btn-icon" id="btn-bgm" title="背景音开关">🎵</button>
+      </div>
+    </div>
+
+    <!-- 力量条 -->
+    <div id="power-indicator" style="display: none;">
+      <div id="power-fill"></div>
+    </div>
+
+    <!-- 操作提示 -->
+    <div class="hint-text" id="hint-text" style="display: none;">
+      ← 点击弹珠向后拖拽瞄准，松手发射 →
+    </div>
+
+    <!-- 主菜单 -->
+    <div id="menu-screen">
+      <div class="menu-title">老巷弹珠</div>
+      <div class="menu-subtitle">弹指间，回到童年</div>
+      <button class="btn btn-primary" id="btn-start">开始游戏</button>
+      <button class="btn" id="btn-collection">📦 回忆图鉴</button>
+    </div>
+
+    <!-- 关卡选择 -->
+    <div id="level-select-screen" style="display: none;">
+      <div class="level-select-title">选择关卡</div>
+      <div class="level-grid" id="level-grid"></div>
+    </div>
+
+    <!-- 通关结算面板 -->
+    <div id="result-panel" style="display: none;"></div>
+
+    <!-- 回忆图鉴 -->
+    <div id="collection-screen" style="display: none;">
+      <div class="collection-title">📦 回忆图鉴</div>
+      <div class="collection-grid" id="collection-grid"></div>
+    </div>
+  </div>
+
+  <!-- JS模块 (按依赖顺序加载) -->
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/marbles.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
